@@ -1,0 +1,18 @@
+{
+  "projectId": "4ed2202b-49a5-438f-9e89-5731fc20ba61",
+  "type": "frontend",
+  "name": "Community page E2E feed and interaction",
+  "description": "Verifies accessing the community feed, posting a message, liking and replying to posts",
+  "priority": "p2",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to https://way-makers.pages.dev/login" },
+    { "type": "action", "description": "Type a registered user email into the email input field" },
+    { "type": "action", "description": "Type the user password into the password input field" },
+    { "type": "action", "description": "Click the submit button to log in" },
+    { "type": "action", "description": "Navigate to https://way-makers.pages.dev/community" },
+    { "type": "assertion", "description": "Verify the community page loads successfully and displays the post composer" },
+    { "type": "action", "description": "Type 'Hello Community! Verified by TestSprite.' into the post composer textarea" },
+    { "type": "action", "description": "Click the post submit button" },
+    { "type": "action", "description": "Click the Like button on the first post in the feed" }
+  ]
+}

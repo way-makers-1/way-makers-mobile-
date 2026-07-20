@@ -1,0 +1,14 @@
+{
+  "supabase": true,
+  "neon": true,
+  "cockroach": true,
+  "livekit": true,
+  "jitsi": true,
+  "resend": true,
+  "r2": true,
+  "d1": true,
+  "gemini": false,
+  "meeting_provider": "LiveCloud",
+  "google_drive": false,
+  "storage_destination": "r2"
+}

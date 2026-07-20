@@ -1,0 +1,22 @@
+{
+  "projectId": "4ed2202b-49a5-438f-9e89-5731fc20ba61",
+  "type": "frontend",
+  "name": "Meetings page E2E flow",
+  "description": "Verifies joining a voice room, muting/unmuting, raising hand, logging attendance, and leaving room in meetings page",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to https://way-makers.pages.dev/login" },
+    { "type": "action", "description": "Type a registered user email into the email input field" },
+    { "type": "action", "description": "Type the user password into the password input field" },
+    { "type": "action", "description": "Click the submit button to log in and transition to dashboard" },
+    { "type": "action", "description": "Navigate directly to https://way-makers.pages.dev/meetings" },
+    { "type": "assertion", "description": "Verify the meetings page renders successfully showing General Hall and Team Rooms" },
+    { "type": "action", "description": "Click the join button for the 'Monthly Community Meeting' or 'Removed Removed'" },
+    { "type": "assertion", "description": "Verify the active voice room dashboard loads, showing the visualizer stage and room controls" },
+    { "type": "action", "description": "Click the Mute button to toggle microphone state" },
+    { "type": "action", "description": "Click the Raise Hand button to toggle hand state" },
+    { "type": "action", "description": "Click the Log Attendance button to claim coins" },
+    { "type": "assertion", "description": "Verify that attendance claimed button displays checkmark and shows coin reward" },
+    { "type": "action", "description": "Click the Leave Room button to disconnect and return to main meetings list" }
+  ]
+}

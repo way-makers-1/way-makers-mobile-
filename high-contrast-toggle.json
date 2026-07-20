@@ -1,0 +1,12 @@
+{
+  "projectId": "4ed2202b-49a5-438f-9e89-5731fc20ba61",
+  "type": "frontend",
+  "name": "High contrast mode toggle",
+  "description": "Verifies that clicking the contrast toggle activates the high contrast mode",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to https://way-makers.pages.dev" },
+    { "type": "action", "description": "Click the contrast toggle button (usually with a circle half-filled icon or labeled 'Removed Removed Removed')" },
+    { "type": "assertion", "description": "Verify that the high contrast theme is active and visual styles change accordingly (e.g., checking if the high contrast class or high contrast styling is applied to the page)" }
+  ]
+}

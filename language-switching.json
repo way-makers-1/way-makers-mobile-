@@ -1,0 +1,13 @@
+{
+  "projectId": "4ed2202b-49a5-438f-9e89-5731fc20ba61",
+  "type": "frontend",
+  "name": "Language switching on landing page",
+  "description": "Verifies that clicking the language toggle changes the page copy language between Arabic and English",
+  "priority": "p1",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to https://way-makers.pages.dev" },
+    { "type": "assertion", "description": "Verify that the main heading or a button is shown in Arabic (e.g. contains 'Removed Removed' or 'Removed')" },
+    { "type": "action", "description": "Click the language toggle button labeled 'Removed Removed' or showing '🌐 EN'" },
+    { "type": "assertion", "description": "Verify that the page text updates to English (e.g. contains 'Sign In' or 'Features')" }
+  ]
+}

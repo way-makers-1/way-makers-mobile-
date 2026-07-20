@@ -1,0 +1,16 @@
+{
+  "projectId": "4ed2202b-49a5-438f-9e89-5731fc20ba61",
+  "type": "frontend",
+  "name": "Member dashboard and admin page restriction",
+  "description": "Verifies that a logged-in member can access the dashboard but is blocked from accessing the admin panel",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to https://way-makers.pages.dev/login" },
+    { "type": "action", "description": "Type a member email address into the email input field" },
+    { "type": "action", "description": "Type the password into the password input field" },
+    { "type": "action", "description": "Click the submit button to log in" },
+    { "type": "assertion", "description": "Verify that the page redirects to the dashboard and displays user welcome greeting" },
+    { "type": "action", "description": "Navigate directly to https://way-makers.pages.dev/admin" },
+    { "type": "assertion", "description": "Verify that the page displays a restricted access message and does not show the admin dashboard tabs" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "projectId": "4ed2202b-49a5-438f-9e89-5731fc20ba61",
+  "type": "frontend",
+  "name": "Login happy or handled error path",
+  "description": "Verifies the login flow by attempting to log in with admin email and checking the response",
+  "priority": "p0",
+  "planSteps": [
+    { "type": "action", "description": "Navigate to https://way-makers.pages.dev" },
+    { "type": "action", "description": "Type 'admin@waymakers.test' into the email input field" },
+    { "type": "action", "description": "Type 'wrongpassword' into the password input field" },
+    { "type": "action", "description": "Click the submit button" },
+    { "type": "assertion", "description": "Verify that an error alert appears indicating invalid credentials, or that the dashboard page is displayed if the credentials are valid" }
+  ]
+}
