@@ -10,7 +10,7 @@ interface AIReviewResult {
 }
 
 export async function reviewCourseWithAI(courseData: Partial<Course>): Promise<AIReviewResult> {
-  const groqApiKey = process.env.GROQ_API_KEY || "process.env.GROQ_API_KEY || "***"";
+  const groqApiKey = process.env.GROQ_API_KEY || process.env.GROQ_API_KEY || "";
 
   if (!groqApiKey) {
     console.warn("GROQ_API_KEY is not set. Using fallback mock review.");

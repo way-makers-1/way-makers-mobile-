@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       : "No notes taken during the course.";
 
     // 3. Evaluate with Groq AI
-    const groqApiKey = process.env.GROQ_API_KEY || "process.env.GROQ_API_KEY || "***"";
+    const groqApiKey = process.env.GROQ_API_KEY || process.env.GROQ_API_KEY || "";
     
     const prompt = `
 You are an expert educational reviewer. A student has completed a course and submitted a final comprehensive report about what they learned.

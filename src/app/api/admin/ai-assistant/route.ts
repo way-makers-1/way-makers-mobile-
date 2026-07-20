@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { message } = await request.json();
-  const groqApiKey = process.env.GROQ_API_KEY || "process.env.GROQ_API_KEY || "***"";
+  const groqApiKey = process.env.GROQ_API_KEY || process.env.GROQ_API_KEY || "";
 
   if (!groqApiKey) {
     return NextResponse.json({ error: "GROQ_API_KEY is not configured" }, { status: 500 });
