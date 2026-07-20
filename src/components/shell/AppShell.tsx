@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { SkipLink } from "@/components/a11y/SkipLink";
 import { LiveRegion } from "@/components/a11y/LiveRegion";
@@ -8,20 +8,32 @@ import { Sidebar } from "@/components/shell/Sidebar";
 import { TopBar } from "@/components/shell/TopBar";
 import { PrimaryHubsBar } from "@/components/shell/PrimaryHubsBar";
 import { QuickActionsButton } from "@/components/shell/QuickActionsButton";
+import { MobileAppShell } from "@/components/shell/MobileAppShell";
+import { Capacitor } from "@capacitor/core";
 
-/**
- * The shared layout shell for every authenticated page.
- *
- * Honors the Phase-0 accessibility contract:
- * - Skip link as the first focusable element (to main content and to nav).
- * - ARIA landmarks: banner (TopBar), navigation (Sidebar & PrimaryHubsBar), main (content),
- *   contentinfo (footer), and a polite live region for dynamic announcements.
- * - The main content has `id="main-content"` and `tabindex="-1"` so the skip
- *   link target can receive focus and move screen-reader focus into it.
- */
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isMobileNative, setIsMobileNative] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMobileNative(Capacitor.isNativePlatform());
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return <div className="min-h-screen bg-surface" />; // Prevent hydration mismatch
+  }
+
+  if (isMobileNative) {
+    return (
+      <>
+        <MobileAppShell>{children}</MobileAppShell>
+        <LiveRegion />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen">
